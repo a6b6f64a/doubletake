@@ -1215,7 +1215,7 @@ func buildSystemWaylandVideoPipeline(fd int, nodeID uint32, fps int, encoder enc
 	args = appendGstStage(args, gstStage{"video/x-raw(ANY),pixel-aspect-ratio=1/1"})
 	stagingFormat := systemMemoryStagingFormat(encoder.rawFormat)
 	args = appendGstStage(args, gstStage{"videoconvert"})
-	args = appendGstStage(args, gstStage{fmt.Sprintf("video/x-raw,format=%s", stagingFormat)})
+	args = appendGstStage(args, gstStage{fmt.Sprintf("video/x-raw,format=%s,colorimetry=1:3:5:1", stagingFormat)})
 	// pipewiresrc translates SPA_META_VideoTransform into image-orientation
 	// tags. Apply these before fitting the receiver canvas; portal dimensions
 	// are logical coordinates and cannot identify the buffer's orientation.
