@@ -67,7 +67,7 @@ func TestRAOPMatchesLocalVolumeAndPreservesDaemonMute(t *testing.T) {
 	if err := session.matchOutputVolume(-8); err != nil {
 		t.Fatal(err)
 	}
-	assertVolume(-8)
+	assertVolume(airPlayMaximumVolumeDB)
 	if err := session.SetAudioMuted(true); err != nil {
 		t.Fatal(err)
 	}
@@ -78,7 +78,7 @@ func TestRAOPMatchesLocalVolumeAndPreservesDaemonMute(t *testing.T) {
 	if err := session.SetAudioMuted(false); err != nil {
 		t.Fatal(err)
 	}
-	assertVolume(-12)
+	assertVolume(airPlayMaximumVolumeDB)
 	if err := session.matchOutputVolume(airPlayMutedVolumeDB); err != nil {
 		t.Fatal(err)
 	}

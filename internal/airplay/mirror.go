@@ -40,6 +40,10 @@ const (
 	airPlayQuietVolumeDB   = -27.0
 	airPlayMutedVolumeDB   = -144.0
 	airPlayMinimumVolumeDB = -30.0
+	// Fork policy: never ask a receiver for more than the quietest audible
+	// level. Receivers that report 0 dB (Samsung TVs) would otherwise jump to
+	// full volume on connect.
+	airPlayMaximumVolumeDB = airPlayMinimumVolumeDB
 )
 
 type initialVolumeAdjustment uint8
@@ -192,6 +196,9 @@ func parseReceiverVolume(body []byte) (float64, error) {
 }
 
 func audioVolumeBody(volumeDB float64) []byte {
+	if volumeDB != airPlayMutedVolumeDB {
+		volumeDB = math.Min(volumeDB, airPlayMaximumVolumeDB)
+	}
 	return []byte(fmt.Sprintf("volume: %.6f\r\n", volumeDB))
 }
 

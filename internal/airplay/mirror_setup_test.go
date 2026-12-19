@@ -1005,8 +1005,9 @@ func TestAudioVolumeBody(t *testing.T) {
 		volumeDB float64
 		want     string
 	}{
-		{volumeDB: 0, want: "volume: 0.000000\r\n"},
-		{volumeDB: -20, want: "volume: -20.000000\r\n"},
+		{volumeDB: 0, want: "volume: -30.000000\r\n"},
+		{volumeDB: -20, want: "volume: -30.000000\r\n"},
+		{volumeDB: -30, want: "volume: -30.000000\r\n"},
 		{volumeDB: -144, want: "volume: -144.000000\r\n"},
 	} {
 		if got := string(audioVolumeBody(test.volumeDB)); got != test.want {
@@ -1296,7 +1297,7 @@ func TestSetAudioMutedRestoresInitialReceiverVolume(t *testing.T) {
 		reader := bufio.NewReader(serverConn)
 		for _, wantBody := range []string{
 			"volume: -144.000000\r\n",
-			"volume: -12.500000\r\n",
+			"volume: -30.000000\r\n",
 		} {
 			req, err := readRTSPTestRequest(reader)
 			if err != nil {
