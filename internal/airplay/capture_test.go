@@ -972,7 +972,7 @@ func TestSystemWaylandPipelineDetachesBeforeRetention(t *testing.T) {
 	wantOrder := []string{
 		"pipewiresrc", "fd=3", "path=42", "do-timestamp=true", "keepalive-time=34",
 		"!", "video/x-raw(ANY),pixel-aspect-ratio=1/1",
-		"!", "videoconvert", "!", "video/x-raw,format=NV12",
+		"!", "videoconvert", "!", "video/x-raw,format=NV12,colorimetry=1:3:5:1",
 		"!", "videoscale", "add-borders=true", "!", "video/x-raw,width=1920,height=1080,pixel-aspect-ratio=1/1",
 		"!", "videoconvert", "!", "video/x-raw,format=I420",
 		"!", "compositor", "force-live=true", "ignore-inactive-pads=true", "background=black",
