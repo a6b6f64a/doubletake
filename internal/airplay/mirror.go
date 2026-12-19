@@ -2434,7 +2434,8 @@ func audioVolumeBody(muted bool) []byte {
 	if muted {
 		return []byte("volume: -144.000000\r\n")
 	}
-	return []byte("volume: 0.000000\r\n")
+	// Fork policy: 0 dB is full scale and blasts Samsung TVs; ask for -30 dB.
+	return []byte("volume: -30.000000\r\n")
 }
 
 // AudioStream returns the audio stream for this session (may be nil).

@@ -986,7 +986,7 @@ func TestAudioVolumeBody(t *testing.T) {
 		muted bool
 		want  string
 	}{
-		{want: "volume: 0.000000\r\n"},
+		{want: "volume: -30.000000\r\n"},
 		{muted: true, want: "volume: -144.000000\r\n"},
 	} {
 		if got := string(audioVolumeBody(test.muted)); got != test.want {
@@ -1342,7 +1342,7 @@ func testSetupMirrorAudioSessionNegotiation(t *testing.T, test audioSessionCase)
 					return
 				}
 			case "SET_PARAMETER":
-				if string(req.body) != "volume: 0.000000\r\n" {
+				if string(req.body) != "volume: -30.000000\r\n" {
 					serverErr <- fmt.Errorf("unexpected SET_PARAMETER body %q", string(req.body))
 					return
 				}
