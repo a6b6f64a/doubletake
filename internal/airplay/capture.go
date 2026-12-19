@@ -1092,7 +1092,7 @@ func buildSystemWaylandVideoPipeline(fd int, nodeID uint32, fps int, encoder enc
 	args = appendGstStage(args, gstStage{"video/x-raw(ANY),pixel-aspect-ratio=1/1"})
 	stagingFormat := systemMemoryStagingFormat(encoder.rawFormat)
 	args = appendGstStage(args, gstStage{"videoconvert"})
-	args = appendGstStage(args, gstStage{fmt.Sprintf("video/x-raw,format=%s", stagingFormat)})
+	args = appendGstStage(args, gstStage{fmt.Sprintf("video/x-raw,format=%s,colorimetry=1:3:5:1", stagingFormat)})
 	// Scale in the staging layout so the forced final conversion runs at the
 	// receiver canvas rather than at a potentially much larger HiDPI source size.
 	for _, stage := range receiverScaleStages(maxWidth, maxHeight) {
