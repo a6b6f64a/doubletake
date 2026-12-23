@@ -43,6 +43,21 @@ func TestAudioCapturePipelineUsesTimestampedFramingWhenAvailable(t *testing.T) {
 	}
 }
 
+func TestAudioCapturePipelineNegotiates(t *testing.T) {
+	if _, err := exec.LookPath("gst-launch-1.0"); err != nil || !supportsTimestampedAudioOutput() || !hasGstElement("audiotestsrc") {
+		t.Skip("timestamped GStreamer test elements are unavailable")
+	}
+	for _, timestamped := range []bool{true, false} {
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		args := audioCapturePipelineArgs([]string{"audiotestsrc", "num-buffers=20"}, AudioCodecALAC, timestamped)
+		out, err := exec.CommandContext(ctx, "gst-launch-1.0", args...).Output()
+		cancel()
+		if err != nil || len(out) == 0 {
+			t.Fatalf("timestamped=%v pipeline produced %d bytes: %v", timestamped, len(out), err)
+		}
+	}
+}
+
 func TestPulseMonitorSourceSeparatesStallBufferFromFragment(t *testing.T) {
 	args := strings.Join(pulseMonitorSourceArgs("test.monitor", AudioCodecALAC), " ")
 	for _, want := range []string{
