@@ -198,10 +198,11 @@ func audioCapturePipelineArgs(srcArgs []string, codec AudioCodec, timestamped bo
 	}
 	args := append([]string{"--quiet"}, srcArgs...)
 	args = append(args,
-		"!", "audioconvert",
 		// Fork policy: the TV rejects volume writes (HTTP 500), so attenuate
-		// the stream itself (~-26 dB).
+		// the stream itself (~-26 dB). volume only handles native-endian
+		// samples, so it must precede the conversion to S16BE.
 		"!", "volume", "volume=0.05",
+		"!", "audioconvert",
 		"!", "audioresample",
 		"!", fmt.Sprintf("audio/x-raw,rate=%d,channels=%d,format=%s,layout=interleaved", audioSampleRate, audioChannels, format),
 	)
